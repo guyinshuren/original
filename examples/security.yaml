@@ -1,0 +1,37 @@
+schema_version: 1
+
+file:
+  rules:
+    - effect: allow
+      actions: [read, list]
+      paths: ["workspace/**"]
+    - effect: deny
+      actions: [read, write, create, delete, list]
+      paths: ["workspace/.secrets/**"]
+
+network:
+  rules:
+    - effect: allow
+      actions: [connect]
+      hosts: ["api.example.com"]
+      ports: [443]
+
+bash:
+  rules:
+    - effect: allow
+      commands: ["python -m unittest*"]
+    - effect: deny
+      commands: ["* destructive_test*"]
+
+tools:
+  rules:
+    - effect: allow
+      names: ["repo.read", "test.*"]
+    - effect: deny
+      names: ["test.destructive"]
+
+budget:
+  max_total_tokens: 10000
+  max_output_tokens: 2000
+  max_tool_calls: 20
+  max_wall_time_seconds: 300
